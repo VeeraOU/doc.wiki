@@ -2,7 +2,7 @@
 
 Veera API kasutamiseks tuleb luua organisatisooni alla kasutaja ja kasutajale vastavate õigustega ametikoht.
 
-Kõigi pöördumiste päised peavad sisaldama ametikoha id-d ja autentimisinfot (_basic auth_). Ametikoha id on vajalik, kuna kasutajale võib olla mitu erinevate õigustega ametikohta.
+Kõigi pöördumiste päised peavad sisaldama ametikoha id-d ja autentimisinfot (_basic auth_). Ametikoha id on vajalik, kuna ühel kasutajal võib olla mitu erinevate õigustega ametikohta.
 ```
 wget
   --header "X-Occupation-Id: <ametikoha id>"
