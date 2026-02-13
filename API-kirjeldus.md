@@ -1,8 +1,19 @@
-**AUTENTIMINE**
+**AUTENTIMINE API VÕTMEGA**
 
-Veera API kasutamiseks tuleb luua organisatisooni alla kasutaja ja kasutajale vastavate õigustega ametikoht.
+API kasutamiseks tuleb luua organisatisooni alla API kasutaja. Kõigi pöördumiste päised peavad sisaldama API võtit.
 
-Kõigi pöördumiste päised peavad sisaldama ametikoha id-d ja autentimisinfot (_basic auth_). Ametikoha id on vajalik, kuna ühel kasutajal võib olla mitu erinevate õigustega ametikohta.
+```
+wget
+  --header "Authorization: Bearer <API key>"
+  https://api.veera.eu/ext/<endpoint>
+```
+
+
+**AUTENTIMINE TAVAKASUTAJAGA (AEGUB)**
+
+_Allkirjeldatud API ligipääs tavakasutaja kontoga kehtib kuni 01.06.2026. Sealt edasi ainult API võtmega._
+
+Kõigi pöördumiste päised peavad sisaldama ametikoha id-d ja autentimisinfot (_basic auth_). Ametikoha id on vajalik, kuna kasutajale võib olla mitu erinevate õigustega ametikohta.
 ```
 wget
   --header "X-Occupation-Id: <ametikoha id>"
@@ -28,6 +39,7 @@ vastuse näidis:
 [
   {
     "documentId":1,
+    "documentStatus":"open",
     "name":"Dokumendi nimetus",
     "startingYear":2023,
     "startingMonth":1,
@@ -48,7 +60,9 @@ vastuse näidis:
   {
     "organizationId":1,
     "documentId":69,
+    "documentStatus":"open",
     "budgetId":420,
+    "budgettStatus":"open",
     "name":"Eelarve 2023",
     "type":"COMMON",
     "tags":["0123", "projekt"]
@@ -57,7 +71,9 @@ vastuse näidis:
   {
     "organizationId":1,
     "documentId":69,
+    "documentStatus":"open",
     "budgetId":430,
+    "budgetStatus":"open",
     "name":"I lisaeelarve",
     "type":"COMMON",
     "tags":["987"]
@@ -148,7 +164,9 @@ vastuse näidis:
 {
   "organizationId":1,
   "documentId":69,
+  "documentStatus":"open",
   "budgetId":420,
+  "budgetStatus":"open",
   "name":"Eelarve 2023",
   "type":"COMMON",
   "tags":["0123", "projekt"]
@@ -165,10 +183,12 @@ vastuse näidis:
 {
   "organizationId":1,
   "documentId":69,
+  "documentStatus":"open",
   "startingYear":2023,
   "startingMonth":1,
   "periodLength":12,
   "budgetId":420,
+  "budgetStatus":"open",
   "name":"Eelarve 2023",
   "type":"COMMON",
   "tags":["0123", "projekt"],
@@ -244,10 +264,12 @@ vastuse näidis:
 {
   "organizationId":1,
   "documentId":69,
+  "documentStatus":"open",
   "startingYear":2023,
   "startingMonth":1,
   "periodLength":12,
   "budgetId":420,
+  "budgetStatus":"open",
   "name":"Eelarve 2023",
   "type":"COMMON",
   "tags":["0123", "projekt"],
